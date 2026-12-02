@@ -4291,7 +4291,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Project_Components:XTAL_ECS-160-9-37-CKM-TR"
+		(property "Footprint" "Project_Components:XTAL_ECS-320-8-37B-CKY-TR"
 			(at 38.1 73.66 0)
 			(hide yes)
 			(show_name no)

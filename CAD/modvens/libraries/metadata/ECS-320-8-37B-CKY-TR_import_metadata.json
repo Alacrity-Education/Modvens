@@ -28,7 +28,7 @@
       }
     ],
     "footprints": [
-      "/home/ilinca/Documents/Projects/Modvens/CAD/modvens/libraries/Project_Components.pretty/XTAL_ECS-160-9-37-CKM-TR.kicad_mod"
+      "/home/ilinca/Documents/Projects/Modvens/CAD/modvens/libraries/Project_Components.pretty/XTAL_ECS-320-8-37B-CKY-TR.kicad_mod"
     ],
     "models_3d": [
       "/home/ilinca/Documents/Projects/Modvens/CAD/modvens/libraries/3dmodels/ECS-320-8-37B-CKY-TR.step"
@@ -38,7 +38,7 @@
     "metadata": null,
     "3d_path_fix": {
       "updated_footprints": [
-        "/home/ilinca/Documents/Projects/Modvens/CAD/modvens/libraries/Project_Components.pretty/XTAL_ECS-160-9-37-CKM-TR.kicad_mod"
+        "/home/ilinca/Documents/Projects/Modvens/CAD/modvens/libraries/Project_Components.pretty/XTAL_ECS-320-8-37B-CKY-TR.kicad_mod"
       ],
       "skipped_footprints": [],
       "available_models": [
@@ -46,7 +46,7 @@
       ],
       "model_matches": [
         {
-          "footprint": "/home/ilinca/Documents/Projects/Modvens/CAD/modvens/libraries/Project_Components.pretty/XTAL_ECS-160-9-37-CKM-TR.kicad_mod",
+          "footprint": "/home/ilinca/Documents/Projects/Modvens/CAD/modvens/libraries/Project_Components.pretty/XTAL_ECS-320-8-37B-CKY-TR.kicad_mod",
           "model": "/home/ilinca/Documents/Projects/Modvens/CAD/modvens/libraries/3dmodels/ECS-320-8-37B-CKY-TR.step",
           "score": 22
         }
@@ -64,15 +64,15 @@
         "symbol_library": "/home/ilinca/Documents/Projects/Modvens/CAD/modvens/libraries/Project_Components.kicad_sym",
         "updated": true,
         "symbol_name": "ECS-320-8-37B-CKY-TR",
-        "default_footprint": "Project_Components:XTAL_ECS-160-9-37-CKM-TR",
+        "default_footprint": "Project_Components:XTAL_ECS-320-8-37B-CKY-TR",
         "footprint_filters": [
-          "Project_Components:XTAL_ECS-160-9-37-CKM-TR"
+          "Project_Components:XTAL_ECS-320-8-37B-CKY-TR"
         ],
-        "ki_fp_filters_value": "Project_Components:XTAL_ECS-160-9-37-CKM-TR",
+        "ki_fp_filters_value": "Project_Components:XTAL_ECS-320-8-37B-CKY-TR",
         "filter_mode": "exact",
         "include_default_in_filters": true,
         "available_footprints": [
-          "Project_Components:XTAL_ECS-160-9-37-CKM-TR"
+          "Project_Components:XTAL_ECS-320-8-37B-CKY-TR"
         ]
       }
     ],
@@ -96,7 +96,7 @@
       "/home/ilinca/Documents/Projects/Modvens/CAD/modvens/libraries/backups/2026-12-02_00-16-20/libraries/Project_Components.kicad_sym",
       "/home/ilinca/Documents/Projects/Modvens/CAD/modvens/libraries/backups/2026-12-02_00-16-20/libraries/Project_Components.kicad_sym",
       "/home/ilinca/Documents/Projects/Modvens/CAD/modvens/libraries/backups/2026-12-02_00-16-20/libraries/Project_Components.kicad_sym",
-      "/home/ilinca/Documents/Projects/Modvens/CAD/modvens/libraries/backups/2026-12-02_00-16-20/libraries/Project_Components.pretty/XTAL_ECS-160-9-37-CKM-TR.kicad_mod",
+      "/home/ilinca/Documents/Projects/Modvens/CAD/modvens/libraries/backups/2026-12-02_00-16-20/libraries/Project_Components.pretty/XTAL_ECS-320-8-37B-CKY-TR.kicad_mod",
       "/home/ilinca/Documents/Projects/Modvens/CAD/modvens/libraries/backups/2026-12-02_00-16-20/fp-lib-table",
       "/home/ilinca/Documents/Projects/Modvens/CAD/modvens/libraries/backups/2026-12-02_00-16-20/sym-lib-table"
     ],
