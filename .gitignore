@@ -48,3 +48,6 @@ physical_constraints.jpeg
 CAD/modvens/libraries/backups/
 CAD/modvens/libraries/source_zips/
 CAD/modvens/libraries/metadata/*.pdf
+
+# Local datasheets and vendor reference designs (large, third-party)
+Reference/

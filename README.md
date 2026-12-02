@@ -51,6 +51,19 @@ The custom footprint `Project_Components:frekvens` (U1) mirrors the row of pads 
 
   The bulk capacitance on `VLED` buffers the large current spikes from the multiplexed LEDs, and the inductor keeps them from going back onto the shared supply.
 
+### Main board *(in progress)*
+
+The main board schematic lives on the `modvens_interface.kicad_sch` sheet. Parts placed so far:
+
+- **U2 – Nordic nRF52840** (QFN-48), the main microcontroller (BLE)
+- **U3 – Nordic nRF7002** (QFN-48), Wi-Fi companion chip
+- **U4 – Microchip MCP1825S** (SOT-223), LDO regulator fed from `+4V`
+- **Y1** – 32 MHz crystal (ECS-320-8-37B-CKY-TR) for the nRF52840
+- **Y2** – 40 MHz crystal (Abracon ABM12W-40.0000MHZ-8-B1U-T3) for the nRF7002
+- Decoupling capacitors and DC/DC and RF matching inductors, following Nordic's reference layouts
+
+Custom symbols, footprints and 3D models are in [`CAD/modvens/libraries/`](CAD/modvens/libraries/). The `metadata/` folder records where each imported part came from.
+
 ## Status
 
 - [x] Interface board design
@@ -63,3 +76,4 @@ The custom footprint `Project_Components:frekvens` (U1) mirrors the row of pads 
 ## References
 
 - [hlord2000/nordic-lib-kicad](https://github.com/hlord2000/nordic-lib-kicad) – KiCad library for Nordic Semiconductor parts
+- Nordic nRF52840 and nRF7002 product specifications, QFAA reference layouts and the nRF7002 DK hardware files. Keep these in a local `Reference/` folder. It's git-ignored because the files are large and third-party.
