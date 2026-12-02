@@ -53,7 +53,7 @@ The custom footprint `Project_Components:frekvens` (U1) mirrors the row of pads 
 
 ### Main board *(in progress)*
 
-The main board schematic lives on the `modvens_interface.kicad_sch` sheet. Parts placed so far:
+The main board schematic lives on the `modvens_main.kicad_sch` sheet. Parts placed so far:
 
 - **U2 – Nordic nRF52840** (QFN-48), the main microcontroller (BLE)
 - **U3 – Nordic nRF7002** (QFN-48), Wi-Fi companion chip
