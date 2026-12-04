@@ -80,11 +80,11 @@ The nRF52840 controls the nRF7002 over QSPI, using the nRF52840's usual fast QSP
 
 Still to do on the main board:
 
-- Connect the nRF7002 supply labels: `VBAT?` (2.9–4.5 V, including pin 13), `VDDIO?` (I/O supply, must match the nRF52840's I/O voltage) and `PWRIOVDD?`. `VDD_BUCK?` is the nRF7002's own regulator output and only needs renaming.
-- Check the nRF7002 power-up order (VBAT, then BUCKEN, then IOVDD) against its product specification.
+- Connect the `PWRIOVDD?` label (nRF7002 pins 1 and 34) to a supply.
+- The nRF7002's VBAT and IOVDD are both on `VDD_nrf`, so they power up together, before BUCKEN. Check this against the power-up order in the nRF7002 product specification.
+- Check that the MCP1825S (500 mA) can supply both the nRF52840 and the nRF7002's Wi-Fi transmit peaks.
 - Add the Wi-Fi antenna circuit on the nRF7002 RF pins (7 and 9), and an antenna for the nRF52840 `RF` net.
 - Decide whether `SW_CTRL0` and `SW_CTRL1` (external RF switch control) are needed.
-- Connect Y2's ground pins and C23 pin 1.
 
 Custom symbols, footprints and 3D models are in [`CAD/modvens/libraries/`](CAD/modvens/libraries/). The `metadata/` folder records where each imported part came from.
 
