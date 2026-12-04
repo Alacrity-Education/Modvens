@@ -62,6 +62,30 @@ The main board schematic lives on the `modvens_main.kicad_sch` sheet. Parts plac
 - **Y2** – 40 MHz crystal (Abracon ABM12W-40.0000MHZ-8-B1U-T3) for the nRF7002
 - Decoupling capacitors and DC/DC and RF matching inductors, following Nordic's reference layouts
 
+#### nRF52840 ↔ nRF7002 connections
+
+The nRF52840 controls the nRF7002 over QSPI, using the nRF52840's usual fast QSPI pins:
+
+| Signal | nRF52840 (U2) | nRF7002 (U3) | Purpose |
+|--------|---------------|--------------|---------|
+| QSPI_CLK | P0.19 | 35 | QSPI clock |
+| QSPI_SS | P0.20 | 36 | QSPI chip select (active low) |
+| QSPI_DATA0–2 | P0.21–P0.23 | 37–39 | QSPI data |
+| QSPI_DATA3 | P1.00 | 40 | QSPI data |
+| IRQ | P0.24 | 46 (HOST_IRQ) | Interrupt from the nRF7002 to the host |
+| BUCKEN | P0.29 | 30 | Turns on the nRF7002's internal regulator |
+| COEX_REQ | P0.07 | 42 | Wi-Fi/Bluetooth coexistence |
+| COEX_STATUS0 | P0.08 | 41 | Wi-Fi/Bluetooth coexistence |
+| COEX_GRANT | P1.08 | 43 | Wi-Fi/Bluetooth coexistence |
+
+Still to do on the main board:
+
+- Connect the nRF7002 supply labels: `VBAT?` (2.9–4.5 V, including pin 13), `VDDIO?` (I/O supply, must match the nRF52840's I/O voltage) and `PWRIOVDD?`. `VDD_BUCK?` is the nRF7002's own regulator output and only needs renaming.
+- Check the nRF7002 power-up order (VBAT, then BUCKEN, then IOVDD) against its product specification.
+- Add the Wi-Fi antenna circuit on the nRF7002 RF pins (7 and 9), and an antenna for the nRF52840 `RF` net.
+- Decide whether `SW_CTRL0` and `SW_CTRL1` (external RF switch control) are needed.
+- Connect Y2's ground pins and C23 pin 1.
+
 Custom symbols, footprints and 3D models are in [`CAD/modvens/libraries/`](CAD/modvens/libraries/). The `metadata/` folder records where each imported part came from.
 
 ## Status
