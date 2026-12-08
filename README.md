@@ -57,7 +57,8 @@ The main board schematic lives on the `modvens_main.kicad_sch` sheet. Parts plac
 
 - **U2 – Nordic nRF52840** (QFN-48), the main microcontroller (BLE)
 - **U3 – Nordic nRF7002** (QFN-48), Wi-Fi companion chip
-- **U4 – Microchip MCP1825S** (SOT-223), LDO regulator fed from `+4V`
+- **U4 – Microchip MCP1825S-3302** (SOT-223), 3.3 V LDO regulator fed from `+4V`, making the `+3V3` rail
+- **U5 – Vishay SiP32431DNP3-T1GE4** (TDFN4), load switch between `+3V3` and the nRF7002's IOVDD
 - **Y1** – 32 MHz crystal (ECS-320-8-37B-CKY-TR) for the nRF52840
 - **Y2** – 40 MHz crystal (Abracon ABM12W-40.0000MHZ-8-B1U-T3) for the nRF7002
 - Decoupling capacitors and DC/DC and RF matching inductors, following Nordic's reference layouts
@@ -73,16 +74,15 @@ The nRF52840 controls the nRF7002 over QSPI, using the nRF52840's usual fast QSP
 | QSPI_DATA0–2 | P0.21–P0.23 | 37–39 | QSPI data |
 | QSPI_DATA3 | P1.00 | 40 | QSPI data |
 | IRQ | P0.24 | 46 (HOST_IRQ) | Interrupt from the nRF7002 to the host |
-| BUCKEN | P0.29 | 30 | Turns on the nRF7002's internal regulator |
+| BUCKEN | P0.29 | 30 | Turns on the nRF7002's internal regulator (100k pull-down, R1) |
+| IOVDD_EN | P0.31 | 48 (IOVDD), through U5 | Turns on the nRF7002's I/O supply (100k pull-down, R2) |
 | COEX_REQ | P0.07 | 42 | Wi-Fi/Bluetooth coexistence |
 | COEX_STATUS0 | P0.08 | 41 | Wi-Fi/Bluetooth coexistence |
 | COEX_GRANT | P1.08 | 43 | Wi-Fi/Bluetooth coexistence |
 
 Still to do on the main board:
 
-- Connect the `PWRIOVDD?` label (nRF7002 pins 1 and 34) to a supply.
-- The nRF7002's VBAT and IOVDD are both on `VDD_nrf`, so they power up together, before BUCKEN. Check this against the power-up order in the nRF7002 product specification.
-- Check that the MCP1825S (500 mA) can supply both the nRF52840 and the nRF7002's Wi-Fi transmit peaks.
+- Check that the MCP1825S-3302 (3.3 V, 500 mA) can supply both the nRF52840 and the nRF7002's Wi-Fi transmit peaks.
 - Add the Wi-Fi antenna circuit on the nRF7002 RF pins (7 and 9), and an antenna for the nRF52840 `RF` net.
 - Decide whether `SW_CTRL0` and `SW_CTRL1` (external RF switch control) are needed.
 

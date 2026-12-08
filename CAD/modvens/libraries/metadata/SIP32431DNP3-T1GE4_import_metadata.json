@@ -1,0 +1,112 @@
+{
+  "part_name": "SIP32431DNP3-T1GE4",
+  "library_name": "Project_Components",
+  "symbol_library_name": "Project_Components",
+  "footprint_library_name": "Project_Components",
+  "project_root": "/home/ilinca/Documents/Projects/Modvens/CAD/modvens",
+  "source_zip": "/home/ilinca/Downloads/SIP32431DNP3-T1GE4.zip",
+  "imported_at": "2026-12-08T23:46:35",
+  "imported_assets": {
+    "selected_symbol_library": "/home/ilinca/Documents/Projects/Modvens/CAD/modvens/libraries/Project_Components.kicad_sym",
+    "selected_footprint_library": "/home/ilinca/Documents/Projects/Modvens/CAD/modvens/libraries/Project_Components.pretty",
+    "selected_model_library": "/home/ilinca/Documents/Projects/Modvens/CAD/modvens/libraries/3dmodels",
+    "symbol_libraries": [
+      "/home/ilinca/Documents/Projects/Modvens/CAD/modvens/libraries/Project_Components.kicad_sym"
+    ],
+    "source_symbol_libraries": [
+      "SIP32431DNP3-T1GE4.kicad_sym"
+    ],
+    "merged_symbols": [
+      {
+        "target_symbol_library": "/home/ilinca/Documents/Projects/Modvens/CAD/modvens/libraries/Project_Components.kicad_sym",
+        "merged_symbol_names": [
+          "SIP32431DNP3-T1GE4"
+        ],
+        "replaced_existing_symbols": [],
+        "updated": true,
+        "message": "Merged 1 symbol(s)."
+      }
+    ],
+    "footprints": [
+      "/home/ilinca/Documents/Projects/Modvens/CAD/modvens/libraries/Project_Components.pretty/SON50P120X160X60-5N.kicad_mod"
+    ],
+    "models_3d": [
+      "/home/ilinca/Documents/Projects/Modvens/CAD/modvens/libraries/3dmodels/SIP32431DNP3-T1GE4.step"
+    ],
+    "datasheets": [],
+    "source_zip": "/home/ilinca/Documents/Projects/Modvens/CAD/modvens/libraries/source_zips/SIP32431DNP3-T1GE4_SIP32431DNP3-T1GE4.zip",
+    "metadata": null,
+    "3d_path_fix": {
+      "updated_footprints": [
+        "/home/ilinca/Documents/Projects/Modvens/CAD/modvens/libraries/Project_Components.pretty/SON50P120X160X60-5N.kicad_mod"
+      ],
+      "skipped_footprints": [],
+      "available_models": [
+        "SIP32431DNP3-T1GE4.step"
+      ],
+      "model_matches": [
+        {
+          "footprint": "/home/ilinca/Documents/Projects/Modvens/CAD/modvens/libraries/Project_Components.pretty/SON50P120X160X60-5N.kicad_mod",
+          "model": "/home/ilinca/Documents/Projects/Modvens/CAD/modvens/libraries/3dmodels/SIP32431DNP3-T1GE4.step",
+          "score": 10
+        }
+      ]
+    },
+    "library_table_update": {
+      "footprint_table_updated": false,
+      "symbol_tables_updated": [],
+      "symbol_tables_skipped": [
+        "/home/ilinca/Documents/Projects/Modvens/CAD/modvens/libraries/Project_Components.kicad_sym"
+      ]
+    },
+    "symbol_footprint_link": [
+      {
+        "symbol_library": "/home/ilinca/Documents/Projects/Modvens/CAD/modvens/libraries/Project_Components.kicad_sym",
+        "updated": true,
+        "symbol_name": "SIP32431DNP3-T1GE4",
+        "default_footprint": "Project_Components:SON50P120X160X60-5N",
+        "footprint_filters": [
+          "Project_Components:SON50P120X160X60-5N"
+        ],
+        "ki_fp_filters_value": "Project_Components:SON50P120X160X60-5N",
+        "filter_mode": "exact",
+        "include_default_in_filters": true,
+        "available_footprints": [
+          "Project_Components:SON50P120X160X60-5N"
+        ]
+      }
+    ],
+    "symbol_style_update": {
+      "symbol_library": "/home/ilinca/Documents/Projects/Modvens/CAD/modvens/libraries/Project_Components.kicad_sym",
+      "updated": true,
+      "styled_symbol_names": [
+        "SIP32431DNP3-T1GE4"
+      ],
+      "style": {
+        "line_width_mm": 0.254,
+        "line_color": "#840000",
+        "fill_mode": "kicad_default",
+        "fill_color": "#FFFFC2",
+        "font_size_mm": 1.27,
+        "pin_length_mm": 2.54,
+        "use_default_colors": true
+      }
+    },
+    "backups": [
+      "/home/ilinca/Documents/Projects/Modvens/CAD/modvens/libraries/backups/2026-12-08_23-46-35/libraries/Project_Components.kicad_sym",
+      "/home/ilinca/Documents/Projects/Modvens/CAD/modvens/libraries/backups/2026-12-08_23-46-35/libraries/Project_Components.kicad_sym",
+      "/home/ilinca/Documents/Projects/Modvens/CAD/modvens/libraries/backups/2026-12-08_23-46-35/libraries/Project_Components.kicad_sym",
+      "/home/ilinca/Documents/Projects/Modvens/CAD/modvens/libraries/backups/2026-12-08_23-46-35/libraries/Project_Components.pretty/SON50P120X160X60-5N.kicad_mod",
+      "/home/ilinca/Documents/Projects/Modvens/CAD/modvens/libraries/backups/2026-12-08_23-46-35/fp-lib-table",
+      "/home/ilinca/Documents/Projects/Modvens/CAD/modvens/libraries/backups/2026-12-08_23-46-35/sym-lib-table"
+    ],
+    "skipped_existing": false,
+    "existing_assets": {
+      "already_exists": false,
+      "source_symbol_names": [
+        "SIP32431DNP3-T1GE4"
+      ],
+      "existing_footprints": []
+    }
+  }
+}
