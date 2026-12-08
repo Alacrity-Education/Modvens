@@ -51,3 +51,6 @@ CAD/modvens/libraries/metadata/*.pdf
 
 # Local datasheets and vendor reference designs (large, third-party)
 Reference/
+
+# Local photos of the hardware
+images/
