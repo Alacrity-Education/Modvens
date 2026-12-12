@@ -1,0 +1,102 @@
+{
+  "part_name": "LFD182G45DCJD247",
+  "library_name": "Project_Components",
+  "symbol_library_name": "Project_Components",
+  "footprint_library_name": "Project_Components",
+  "project_root": "/home/ilinca.sandru/Projects/Modvens/CAD/modvens",
+  "source_zip": "/home/ilinca.sandru/Downloads/LFD182G45DCJD247.zip",
+  "imported_at": "2026-12-11T21:18:45",
+  "imported_assets": {
+    "selected_symbol_library": "/home/ilinca.sandru/Projects/Modvens/CAD/modvens/libraries/Project_Components.kicad_sym",
+    "selected_footprint_library": "/home/ilinca.sandru/Projects/Modvens/CAD/modvens/libraries/Project_Components.pretty",
+    "selected_model_library": "/home/ilinca.sandru/Projects/Modvens/CAD/modvens/libraries/3dmodels",
+    "symbol_libraries": [
+      "/home/ilinca.sandru/Projects/Modvens/CAD/modvens/libraries/Project_Components.kicad_sym"
+    ],
+    "source_symbol_libraries": [
+      "LFD182G45DCJD247.kicad_sym"
+    ],
+    "merged_symbols": [
+      {
+        "target_symbol_library": "/home/ilinca.sandru/Projects/Modvens/CAD/modvens/libraries/Project_Components.kicad_sym",
+        "merged_symbol_names": [
+          "LFD182G45DCJD247"
+        ],
+        "replaced_existing_symbols": [],
+        "updated": true,
+        "message": "Merged 1 symbol(s)."
+      }
+    ],
+    "footprints": [
+      "/home/ilinca.sandru/Projects/Modvens/CAD/modvens/libraries/Project_Components.pretty/FIL_LFD182G45DCJD247.kicad_mod"
+    ],
+    "models_3d": [],
+    "datasheets": [],
+    "source_zip": "/home/ilinca.sandru/Projects/Modvens/CAD/modvens/libraries/source_zips/LFD182G45DCJD247_LFD182G45DCJD247.zip",
+    "metadata": null,
+    "3d_path_fix": {
+      "updated_footprints": [],
+      "skipped_footprints": [
+        "/home/ilinca.sandru/Projects/Modvens/CAD/modvens/libraries/Project_Components.pretty/FIL_LFD182G45DCJD247.kicad_mod"
+      ],
+      "available_models": [],
+      "model_matches": []
+    },
+    "library_table_update": {
+      "footprint_table_updated": false,
+      "symbol_tables_updated": [],
+      "symbol_tables_skipped": [
+        "/home/ilinca.sandru/Projects/Modvens/CAD/modvens/libraries/Project_Components.kicad_sym"
+      ]
+    },
+    "symbol_footprint_link": [
+      {
+        "symbol_library": "/home/ilinca.sandru/Projects/Modvens/CAD/modvens/libraries/Project_Components.kicad_sym",
+        "updated": true,
+        "symbol_name": "LFD182G45DCJD247",
+        "default_footprint": "Project_Components:FIL_LFD182G45DCJD247",
+        "footprint_filters": [
+          "Project_Components:FIL_LFD182G45DCJD247"
+        ],
+        "ki_fp_filters_value": "Project_Components:FIL_LFD182G45DCJD247",
+        "filter_mode": "exact",
+        "include_default_in_filters": true,
+        "available_footprints": [
+          "Project_Components:FIL_LFD182G45DCJD247"
+        ]
+      }
+    ],
+    "symbol_style_update": {
+      "symbol_library": "/home/ilinca.sandru/Projects/Modvens/CAD/modvens/libraries/Project_Components.kicad_sym",
+      "updated": true,
+      "styled_symbol_names": [
+        "LFD182G45DCJD247"
+      ],
+      "style": {
+        "line_width_mm": 0.254,
+        "line_color": "#840000",
+        "fill_mode": "kicad_default",
+        "fill_color": "#FFFFC2",
+        "font_size_mm": 1.27,
+        "pin_length_mm": 2.54,
+        "use_default_colors": true
+      }
+    },
+    "backups": [
+      "/home/ilinca.sandru/Projects/Modvens/CAD/modvens/libraries/backups/2026-12-11_21-18-45/libraries/Project_Components.kicad_sym",
+      "/home/ilinca.sandru/Projects/Modvens/CAD/modvens/libraries/backups/2026-12-11_21-18-45/libraries/Project_Components.kicad_sym",
+      "/home/ilinca.sandru/Projects/Modvens/CAD/modvens/libraries/backups/2026-12-11_21-18-45/libraries/Project_Components.kicad_sym",
+      "/home/ilinca.sandru/Projects/Modvens/CAD/modvens/libraries/backups/2026-12-11_21-18-45/libraries/Project_Components.pretty/FIL_LFD182G45DCJD247.kicad_mod",
+      "/home/ilinca.sandru/Projects/Modvens/CAD/modvens/libraries/backups/2026-12-11_21-18-45/fp-lib-table",
+      "/home/ilinca.sandru/Projects/Modvens/CAD/modvens/libraries/backups/2026-12-11_21-18-45/sym-lib-table"
+    ],
+    "skipped_existing": false,
+    "existing_assets": {
+      "already_exists": false,
+      "source_symbol_names": [
+        "LFD182G45DCJD247"
+      ],
+      "existing_footprints": []
+    }
+  }
+}

@@ -62,6 +62,7 @@ The main board schematic lives on the `modvens_main.kicad_sch` sheet. Parts plac
 - **Y1** – 32 MHz crystal (ECS-320-8-37B-CKY-TR) for the nRF52840
 - **Y2** – 40 MHz crystal (Abracon ABM12W-40.0000MHZ-8-B1U-T3) for the nRF7002
 - Decoupling capacitors and DC/DC and RF matching inductors, following Nordic's reference layouts
+- RF front end: see [Antennas and RF switching](#antennas-and-rf-switching) below
 
 #### nRF52840 ↔ nRF7002 connections
 
@@ -79,12 +80,40 @@ The nRF52840 controls the nRF7002 over QSPI, using the nRF52840's usual fast QSP
 | COEX_REQ | P0.07 | 42 | Wi-Fi/Bluetooth coexistence |
 | COEX_STATUS0 | P0.08 | 41 | Wi-Fi/Bluetooth coexistence |
 | COEX_GRANT | P1.08 | 43 | Wi-Fi/Bluetooth coexistence |
+| SW_CTRL0 | – | 44 | Controls the shared-antenna switch U6, through Q1 (100k pull-down, R6; see below) |
+| RF_CTRL | P0.02 | – | Controls the Bluetooth antenna switch U7 (100k pull-down, R5) |
+
+#### Antennas and RF switching
+
+The board has two antennas. The Wi-Fi antenna can also be shared with Bluetooth:
+
+- **AE1 – Johanson 2450AD18A6050001E**, a 2.4/5/6 GHz chip antenna for Wi-Fi (and Bluetooth in shared mode)
+- **AE2 – Johanson 2450AT18D0100001E**, a 2.4 GHz chip antenna for Bluetooth only
+
+```
+nRF7002 TXRF0 (2.4 GHz) ─────────── U6 RF1 ─┐
+                                             ├─ U6 ── FL1 (2.4 GHz) ─┐
+nRF52840 ─┬─ U7 RF2 ── J3 ── RF ──── U6 RF2 ─┘                       ├─ FL1 ── J2 ── AE1
+          │                                                          │
+          │  nRF7002 TXRF1 (5 GHz) ─────────────── FL1 (5 GHz) ──────┘
+          │
+          └─ U7 RF1 ── AE2
+```
+
+- **FL1 – Murata LFD182G45DCJD247**, a 2.4/5 GHz diplexer. It joins the nRF7002's 2.4 GHz port (TXRF0, pin 9) and 5 GHz port (TXRF1, pin 7) onto AE1.
+- **U6 – Infineon BGS12SN6**, an RF switch on the 2.4 GHz side of FL1. It gives AE1 to either the nRF7002's 2.4 GHz Wi-Fi or the nRF52840 (the `RF` net). This is Nordic's "single antenna" coexistence setup. The nRF7002 drives it with `SW_CTRL0`, through Q1 (AO3400A) and a 100k pull-up (R3). R6 (100k) holds Q1's gate low when the nRF7002 is off. Q1 inverts the signal: `SW_CTRL0` high connects the nRF7002 (RF1), and `SW_CTRL0` low or undriven connects Bluetooth (RF2). The coexistence firmware has to use this polarity.
+- **U7 – Infineon BGS12SN6**, a second RF switch. It sends the nRF52840's radio either to its own antenna AE2 (RF1) or to the shared antenna through U6 (RF2). The nRF52840 drives it from P0.02 (`RF_CTRL`). R5 pulls it low, so during reset U7 connects the nRF52840 to AE2.
+- **J2, J3 – Murata MM8130-2600**, switched coaxial test connectors (pad 1 = In, pad 2 = Ext) on the AE1 and shared-Bluetooth paths. Plugging in a probe disconnects the antenna side for conducted RF measurements.
+- Matching networks: L7, C50 and C51 (with R4, 0 Ω) for AE1, and L8, C52 and C53 for AE2. Shunt capacitors C49, C54 and C55 sit next to FL1, U7 and J3. Most values are placeholders until the antennas are tuned on the real board.
+- nRF52840 output matching and harmonic filter, between the ANT pin and U7, from Nordic's QFAA reference: C56 (1.0 pF shunt), L9 (4.7 nH), C48 (1.2 pF shunt), L4 (2.2 nH).
 
 Still to do on the main board:
 
 - Check that the MCP1825S-3302 (3.3 V, 500 mA) can supply both the nRF52840 and the nRF7002's Wi-Fi transmit peaks.
-- Add the Wi-Fi antenna circuit on the nRF7002 RF pins (7 and 9), and an antenna for the nRF52840 `RF` net.
-- Decide whether `SW_CTRL0` and `SW_CTRL1` (external RF switch control) are needed.
+- Connect AE2's ground pads (2–4). The symbol only has the feed pin.
+- Choose values for the placeholder RF capacitors and inductors.
+- Check the FL1 pinout against the Murata datasheet (pin 1 = 2.4 GHz, pin 3 = 5 GHz, pin 6 = antenna).
+- Update the PCB from the schematic.
 
 Custom symbols, footprints and 3D models are in [`CAD/modvens/libraries/`](CAD/modvens/libraries/). The `metadata/` folder records where each imported part came from.
 
@@ -100,4 +129,5 @@ Custom symbols, footprints and 3D models are in [`CAD/modvens/libraries/`](CAD/m
 ## References
 
 - [hlord2000/nordic-lib-kicad](https://github.com/hlord2000/nordic-lib-kicad) – KiCad library for Nordic Semiconductor parts
-- Nordic nRF52840 and nRF7002 product specifications, QFAA reference layouts and the nRF7002 DK hardware files. Keep these in a local `Reference/` folder. It's git-ignored because the files are large and third-party.
+- Nordic nRF52840 and nRF7002 product specifications, QFAA reference layouts and the nRF7002 DK hardware files, in [`Reference/`](Reference/)
+- Datasheets for the RF parts, including the Johanson 2450AD18A6050001E antenna, also in [`Reference/`](Reference/)
