@@ -4982,7 +4982,7 @@
 		(uuid "76efbe07-0082-4fdc-8f0c-80e602d9e163")
 	)
 	(junction
-		(at 266.7 157.48)
+		(at 262.89 157.48)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "7a6f0835-a2ce-4975-8fb9-399b4f8af936")
@@ -5359,7 +5359,7 @@
 	)
 	(wire
 		(pts
-			(xy 167.64 41.91) (xy 172.72 41.91)
+			(xy 148.59 26.67) (xy 153.67 26.67)
 		)
 		(stroke
 			(width 0)
@@ -7129,7 +7129,7 @@
 	)
 	(wire
 		(pts
-			(xy 187.96 41.91) (xy 194.31 41.91)
+			(xy 168.91 26.67) (xy 175.26 26.67)
 		)
 		(stroke
 			(width 0)
@@ -9359,7 +9359,7 @@
 	)
 	(symbol
 		(lib_id "Regulator_Linear:MCP1825S")
-		(at 180.34 41.91 0)
+		(at 161.29 26.67 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9369,7 +9369,7 @@
 		(dnp no)
 		(uuid "20876fcb-278e-4169-848d-40ad23bdb20d")
 		(property "Reference" "U4"
-			(at 180.34 35.56 0)
+			(at 161.29 20.32 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9379,7 +9379,7 @@
 			)
 		)
 		(property "Value" "MCP1825S-3302E/DB"
-			(at 181.356 38.1 0)
+			(at 162.306 22.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9389,7 +9389,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-223-3_TabPin2"
-			(at 177.8 38.1 0)
+			(at 158.75 22.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9400,7 +9400,7 @@
 			)
 		)
 		(property "Datasheet" "http://ww1.microchip.com/downloads/en/devicedoc/22056b.pdf"
-			(at 180.34 35.56 0)
+			(at 161.29 20.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9411,7 +9411,7 @@
 			)
 		)
 		(property "Description" "500mA, Low-Voltage, Low Quiescent Current LDO Regulator, SOT-223, TO-220, TO-263"
-			(at 180.34 41.91 0)
+			(at 161.29 26.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9422,7 +9422,7 @@
 			)
 		)
 		(property "LCSC" "C148031"
-			(at 180.34 41.91 0)
+			(at 161.29 26.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10435,7 +10435,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 266.7 157.48 0)
+		(at 262.89 157.48 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10446,7 +10446,7 @@
 		(fields_autoplaced yes)
 		(uuid "439b0214-2cc9-4513-ba1b-ca07a83603c9")
 		(property "Reference" "#PWR023"
-			(at 266.7 163.83 0)
+			(at 262.89 163.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10457,7 +10457,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 266.7 162.56 0)
+			(at 262.89 162.56 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10467,7 +10467,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 266.7 157.48 0)
+			(at 262.89 157.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10478,7 +10478,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 266.7 157.48 0)
+			(at 262.89 157.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10489,7 +10489,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 266.7 157.48 0)
+			(at 262.89 157.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12514,7 +12514,7 @@
 	)
 	(symbol
 		(lib_id "power:+4V")
-		(at 167.64 41.91 0)
+		(at 148.59 26.67 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12524,7 +12524,7 @@
 		(dnp no)
 		(uuid "631006d5-29d8-4779-b400-35028152c449")
 		(property "Reference" "#PWR08"
-			(at 167.64 45.72 0)
+			(at 148.59 30.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12535,7 +12535,7 @@
 			)
 		)
 		(property "Value" "+4V"
-			(at 167.132 37.084 0)
+			(at 148.082 21.844 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12545,7 +12545,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 167.64 41.91 0)
+			(at 148.59 26.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12556,7 +12556,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 167.64 41.91 0)
+			(at 148.59 26.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12567,7 +12567,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+4V\""
-			(at 167.64 41.91 0)
+			(at 148.59 26.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14392,7 +14392,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 180.34 49.53 0)
+		(at 161.29 34.29 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14402,7 +14402,7 @@
 		(dnp no)
 		(uuid "a2879620-c33d-42c7-b487-5ebacd5c9cc0")
 		(property "Reference" "#PWR01"
-			(at 180.34 55.88 0)
+			(at 161.29 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14413,7 +14413,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 184.404 51.054 0)
+			(at 165.354 35.814 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14423,7 +14423,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 180.34 49.53 0)
+			(at 161.29 34.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14434,7 +14434,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 180.34 49.53 0)
+			(at 161.29 34.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14445,7 +14445,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 180.34 49.53 0)
+			(at 161.29 34.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15693,7 +15693,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 194.31 41.91 0)
+		(at 175.26 26.67 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -15703,7 +15703,7 @@
 		(dnp no)
 		(uuid "ca935a11-9b45-489d-8bb5-6ec5f7a74034")
 		(property "Reference" "#PWR032"
-			(at 194.31 45.72 0)
+			(at 175.26 30.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15714,7 +15714,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 195.58 37.592 0)
+			(at 176.53 22.352 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15724,7 +15724,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 194.31 41.91 0)
+			(at 175.26 26.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15735,7 +15735,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 194.31 41.91 0)
+			(at 175.26 26.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15746,7 +15746,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 194.31 41.91 0)
+			(at 175.26 26.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
