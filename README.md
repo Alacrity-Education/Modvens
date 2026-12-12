@@ -55,7 +55,7 @@ The custom footprint `Project_Components:frekvens` (U1) mirrors the row of pads 
 
 The main board schematic lives on the `modvens_main.kicad_sch` sheet. Parts placed so far:
 
-- **U2 – Nordic nRF52840** (QFN-48), the main microcontroller (BLE)
+- **U2 – Nordic nRF52840** (QFN-48), the main microcontroller, with a 2.4 GHz radio for Bluetooth LE and Nordic's Enhanced ShockBurst (ESB)
 - **U3 – Nordic nRF7002** (QFN-48), Wi-Fi companion chip
 - **U4 – Microchip MCP1825S-3302** (SOT-223), 3.3 V LDO regulator fed from `+4V`, making the `+3V3` rail
 - **U5 – Vishay SiP32431DNP3-T1GE4** (TDFN4), load switch between `+3V3` and the nRF7002's IOVDD
@@ -77,15 +77,15 @@ The nRF52840 controls the nRF7002 over QSPI, using the nRF52840's usual fast QSP
 | IRQ | P0.24 | 46 (HOST_IRQ) | Interrupt from the nRF7002 to the host |
 | BUCKEN | P0.29 | 30 | Turns on the nRF7002's internal regulator (100k pull-down, R1) |
 | IOVDD_EN | P0.31 | 48 (IOVDD), through U5 | Turns on the nRF7002's I/O supply (100k pull-down, R2) |
-| COEX_REQ | P0.07 | 42 | Wi-Fi/Bluetooth coexistence |
-| COEX_STATUS0 | P0.08 | 41 | Wi-Fi/Bluetooth coexistence |
-| COEX_GRANT | P1.08 | 43 | Wi-Fi/Bluetooth coexistence |
+| COEX_REQ | P0.07 | 42 | Wi-Fi/nRF52840 radio coexistence |
+| COEX_STATUS0 | P0.08 | 41 | Wi-Fi/nRF52840 radio coexistence |
+| COEX_GRANT | P1.08 | 43 | Wi-Fi/nRF52840 radio coexistence |
 | SW_CTRL0 | – | 44 | Controls the shared-antenna switch U6, through Q1 (100k pull-down, R6; see below) |
 | RF_CTRL | P0.02 | – | Controls the Bluetooth antenna switch U7 (100k pull-down, R5) |
 
 #### Antennas and RF switching
 
-The board has two antennas. The Wi-Fi antenna can also be shared with Bluetooth:
+The board has two antennas. The Wi-Fi antenna can also be shared with the nRF52840's radio. Here "Bluetooth" means the nRF52840's 2.4 GHz radio, whether it runs Bluetooth LE or ESB; the RF hardware is the same for both.
 
 - **AE1 – Johanson 2450AD18A6050001E**, a 2.4/5/6 GHz chip antenna for Wi-Fi (and Bluetooth in shared mode)
 - **AE2 – Johanson 2450AT18D0100001E**, a 2.4 GHz chip antenna for Bluetooth only
@@ -106,6 +106,19 @@ nRF52840 ─┬─ U7 RF2 ── J3 ── RF ──── U6 RF2 ─┘        
 - **J2, J3 – Murata MM8130-2600**, switched coaxial test connectors (pad 1 = In, pad 2 = Ext) on the AE1 and shared-Bluetooth paths. Plugging in a probe disconnects the antenna side for conducted RF measurements.
 - Matching networks: L7, C50 and C51 (with R4, 0 Ω) for AE1, and L8, C52 and C53 for AE2. Shunt capacitors C49, C54 and C55 sit next to FL1, U7 and J3. Most values are placeholders until the antennas are tuned on the real board.
 - nRF52840 output matching and harmonic filter, between the ANT pin and U7, from Nordic's QFAA reference: C56 (1.0 pF shunt), L9 (4.7 nH), C48 (1.2 pF shunt), L4 (2.2 nH).
+
+#### Bluetooth LE and ESB
+
+The nRF52840 can use Bluetooth LE, ESB, or both, taking turns on the radio (MPSL timeslots in nRF Connect SDK). ESB is a simple, low-latency 2.4 GHz protocol between Nordic chips. It suits cube-to-cube links, but phones and PCs can't use it, so Bluetooth LE is still needed for anything talking to a phone.
+
+The hardware is the same for both, but ESB needs extra care in firmware:
+
+- **Coexistence:** with Bluetooth LE, Nordic's radio stack drives `COEX_REQ`, `COEX_STATUS0` and `COEX_GRANT`. The ESB driver doesn't, so the firmware has to request the radio and wait for the nRF7002's grant itself. This matters most in shared-antenna mode, where U6 only switches AE1 to the nRF52840 after the grant.
+- **Channels:** ESB stays on fixed channels unless the firmware hops. Pick channels away from the nRF7002's 2.4 GHz Wi-Fi channel, or run Wi-Fi on 5 GHz.
+- **Simultaneous use:** on its own antenna (AE2, U7's default) ESB can run while Wi-Fi is active. On the shared antenna they take turns.
+- **Certification:** ESB doesn't hop or check whether the channel is free, so under EN 300 328 (EU) it falls under stricter airtime limits than Bluetooth LE.
+
+See the ESB samples in nRF Connect SDK (`samples/esb/`).
 
 Still to do on the main board:
 
