@@ -61,8 +61,23 @@ The main board schematic lives on the `modvens_main.kicad_sch` sheet. Parts plac
 - **U5 – Vishay SiP32431DNP3-T1GE4** (TDFN4), load switch between `+3V3` and the nRF7002's IOVDD
 - **Y1** – 32 MHz crystal (ECS-320-8-37B-CKY-TR) for the nRF52840
 - **Y2** – 40 MHz crystal (Abracon ABM12W-40.0000MHZ-8-B1U-T3) for the nRF7002
+- **J4 – GCT FFC3A20-15-G**, the same 15-pin flat flex connector as J1 on the interface board, for the cable to the LED matrix (see [LED matrix connection](#led-matrix-connection) below)
 - Decoupling capacitors and DC/DC and RF matching inductors, following Nordic's reference layouts
 - RF front end: see [Antennas and RF switching](#antennas-and-rf-switching) below
+
+#### LED matrix connection
+
+J4 has the same pinout as J1 on the interface board, so the cable runs straight through. The matrix signals go to these nRF52840 pins:
+
+| Signal | J4 pin | nRF52840 (U2) | Matrix pin (U1) | Purpose |
+|--------|--------|---------------|-----------------|---------|
+| LED_CLK | 8 | P0.11 | Clk | Serial clock |
+| LED_DA | 10 | P0.12 | DA | Serial data |
+| LED_LA | 6 | P0.13 | Latch | Latches the shifted data into the outputs |
+| LED_OE | 4 | P0.05 | EN | Output enable |
+| LED_MIC | 2 | P0.04 (AIN2) | MIC | Microphone signal, on an analog-capable pin |
+
+CLK and DA can be driven by an SPIM peripheral (with no MISO pin). LA and OE are plain GPIOs.
 
 #### nRF52840 ↔ nRF7002 connections
 
@@ -122,6 +137,10 @@ See the ESB samples in nRF Connect SDK (`samples/esb/`).
 
 Still to do on the main board:
 
+- Add a programming header for the nRF52840. SWDIO, SWDCLK and RESET aren't connected yet.
+- Add a power input. `+4V` feeds the LDO and goes out through J4 to the matrix, but nothing supplies it yet.
+- Put a no-connect flag on the nRF7002's `SW_CTRL1` (pin 45) and on the unused nRF52840 and nRF7002 pins.
+- Add PWR_FLAG markers on `+4V`, `VLED` and the nRF7002's IOVDD (U5 output) to clear the ERC errors. The OTPVDD error is a symbol issue: PWRIOVDD (pin 34) supplies OTPVDD but the symbol marks it as an input.
 - Check that the MCP1825S-3302 (3.3 V, 500 mA) can supply both the nRF52840 and the nRF7002's Wi-Fi transmit peaks.
 - Connect AE2's ground pads (2–4). The symbol only has the feed pin.
 - Choose values for the placeholder RF capacitors and inductors.

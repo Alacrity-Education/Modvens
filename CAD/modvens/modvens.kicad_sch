@@ -4928,6 +4928,17 @@
 				(justify bottom)
 			)
 		)
+		(property "Mouser" "640-FFC3A20-15-G"
+			(at 115.57 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "4_1"
 			(uuid "74649b54-c180-458b-a647-4ad8c7500b36")
 		)
